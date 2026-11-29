@@ -3,8 +3,8 @@
 # prezto stock: BROWSER, EDITOR, PAGER, LANG, path, less options
 source "$ZDOTDIR/.zprezto/runcoms/zprofile"
 
-# Homebrew: Apple-silicon Mac, or Linux
-for brew in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+# Homebrew: Apple-silicon Mac, Intel Mac, or Linux
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
   if [[ -x $brew ]]; then
     eval "$($brew shellenv)"
     export HOMEBREW_VERIFY_ATTESTATIONS=1   # check build provenance on install
