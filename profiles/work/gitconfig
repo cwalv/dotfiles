@@ -1,0 +1,6 @@
+# Work profile. Keep work-internal details (identity, proxy) out of this public
+# repo: put them in ~/.config/git/local.gitconfig on the work machine instead.
+# See README.md "Profiles".
+
+[prompt]
+  showinfo = false   # no git status in the prompt (slow in large repos)

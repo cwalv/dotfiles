@@ -1,0 +1,25 @@
+# Interactive shells.
+
+# prezto stock: load prezto (modules and theme are set in .zpreztorc)
+source "$ZDOTDIR/.zprezto/runcoms/zshrc"
+
+# Editor: VS Code when it's available (also in VS Code remote terminals), else prezto's default
+if (( $+commands[code] )); then
+  export EDITOR='code --wait' VISUAL='code --wait'
+fi
+
+# Let a project or tool run a command in a new shell: ZSH_INIT_COMMAND='...' zsh
+if [[ -n $ZSH_INIT_COMMAND ]]; then
+  echo "Running: $ZSH_INIT_COMMAND"
+  eval "$ZSH_INIT_COMMAND"
+fi
+
+# Warn against the old docker-compose (use 'docker compose')
+docker-compose() {
+  echo "Use 'docker compose' (with space) instead" >&2
+  return 1
+}
+
+# Profile extras (linked by link.sh --profile), then untracked per-machine extras
+[[ -r "$ZDOTDIR/profile.zsh" ]] && source "$ZDOTDIR/profile.zsh"
+[[ -r "$ZDOTDIR/local.zsh" ]] && source "$ZDOTDIR/local.zsh"

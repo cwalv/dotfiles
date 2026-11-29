@@ -1,0 +1,18 @@
+# Every zsh, including scripts and non-interactive shells.
+
+# prezto stock: load .zprofile for non-login, non-interactive shells
+source "$ZDOTDIR/.zprezto/runcoms/zshenv"
+
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+
+# nvm: standard install in $XDG_DATA_HOME/nvm, else Homebrew's
+export NVM_DIR="$XDG_DATA_HOME/nvm"
+if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+  source "$NVM_DIR/nvm.sh"
+elif [[ -s /opt/homebrew/opt/nvm/nvm.sh ]]; then
+  mkdir -p "$NVM_DIR"; source /opt/homebrew/opt/nvm/nvm.sh
+fi
+
+export PATH="$HOME/.local/bin:$PATH"

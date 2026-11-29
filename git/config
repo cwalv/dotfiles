@@ -1,0 +1,25 @@
+# Linked to ~/.config/git/config. Shared by every machine.
+# Name/email come from the profile (profiles/<name>/gitconfig).
+# The editor comes from $VISUAL/$EDITOR (set in zsh/zshrc).
+
+[diff]
+  tool = vscode
+[difftool "vscode"]
+  cmd = code --wait --diff $LOCAL $REMOTE
+[merge]
+  tool = vscode
+[mergetool "vscode"]
+  cmd = code --wait $MERGED
+
+# GitHub logins via the GitHub CLI (`gh auth login`)
+[credential "https://github.com"]
+  helper =
+  helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+  helper =
+  helper = !gh auth git-credential
+
+# Profile extras, then untracked per-machine extras. Missing files are ignored.
+[include]
+  path = ~/.config/git/profile.gitconfig
+  path = ~/.config/git/local.gitconfig
