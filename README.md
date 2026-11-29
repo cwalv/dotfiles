@@ -1,13 +1,18 @@
 # dotfiles
 
 Shell (zsh + [prezto](https://github.com/sorin-ionescu/prezto)) and git config
-shared across my Linux and macOS machines. Mac-only setup (apps, macOS
-settings) lives in the `macosprofile` repoweave project, not here.
+shared across my Linux and macOS machines.
+
+This repo is a member of the private repoweave project
+[`cwalv/project-machineprofile`](https://github.com/cwalv/project-machineprofile),
+along with upstream prezto (role `dependency`) and the Mac-only setup (apps,
+macOS settings). That project's `bootstrap.sh` runs `link.sh` for you.
 
 ## Install
 
-This repo is a repoweave member, so it's normally cloned by `rwv clone` to
-`<weave>/github/cwalv/dotfiles`. A plain `git clone --recurse-submodules` works too.
+Cloned by `rwv clone github/cwalv/project-machineprofile` into
+`<weave>/github/cwalv/dotfiles`, next to `<weave>/github/sorin-ionescu/prezto`.
+`link.sh` expects prezto there (override with `PREZTO_DIR=...`).
 
 ```sh
 ./link.sh                    # profile: personal (the default)
@@ -24,7 +29,7 @@ is safe. The links point at *this checkout*, so edits here are live; run
 |---|---|
 | `zsh/zshenv-home` | `~/.zshenv` (only sets `ZDOTDIR=~/.config/zsh`) |
 | `zsh/{zshenv,zprofile,zshrc,zpreztorc,zlogin,zlogout}` | `~/.config/zsh/.<name>` |
-| `zsh/prezto` (submodule) | `~/.config/zsh/.zprezto` |
+| `<weave>/github/sorin-ionescu/prezto` | `~/.config/zsh/.zprezto` |
 | `git/config` | `~/.config/git/config` |
 | `profiles/<p>/gitconfig` | `~/.config/git/profile.gitconfig` |
 | `profiles/<p>/zshrc` | `~/.config/zsh/profile.zsh` |
@@ -32,12 +37,12 @@ is safe. The links point at *this checkout*, so edits here are live; run
 ## How the zsh files work
 
 Each file sources prezto's stock version from `prezto/runcoms/` first, then
-adds my changes. Prezto itself is unmodified, so updating it is just moving the
-submodule:
+adds my changes. Prezto itself is unmodified, and `rwv.lock` in
+project-machineprofile pins its commit. To update it (from the weave):
 
 ```sh
-git -C zsh/prezto pull origin master && git submodule update --init --recursive
-git commit -am "Update prezto"
+rwv update --remote        # advances every member to its branch tip and re-pins
+rwv lock --commit          # if needed; then rwv push
 ```
 
 Load order: `zshenv` (every shell) -> `zprofile` (login) -> `zshrc`
@@ -72,8 +77,8 @@ its config files. Instead, on each machine:
 2. **Note machine-specific git settings.** `dfgit diff` / `cat ~/.gitconfig`.
    Anything that isn't in `git/config` or the profile goes into
    `~/.config/git/local.gitconfig` (after step 3).
-3. **Get this repo** (`rwv clone` the project, or `git clone --recurse-submodules`)
-   and run `./link.sh --profile <personal|work>`. The old files are moved
+3. **Get this repo:** `rwv clone github/cwalv/project-machineprofile` in the
+   weave, then run `./link.sh --profile <personal|work>`. The old files are moved
    to `~/.dotfiles-backup/`.
 4. **Check** in a new terminal: prompt theme, `git config user.email`,
    `echo $ZDOTDIR`. Keep the old terminal open until it works.

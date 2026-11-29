@@ -10,6 +10,8 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# prezto is a sibling repoweave member: <weave>/github/sorin-ionescu/prezto
+PREZTO="${PREZTO_DIR:-$REPO/../../sorin-ionescu/prezto}"
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
 STATE="$CONF/dotfiles/profile"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)-$$"
@@ -49,7 +51,7 @@ link() {
   if [[ -L "$dst" && "$(readlink "$dst")" == "$src" ]]; then
     return 0                                   # already correct
   fi
-  if [[ -L "$dst" && "$(readlink "$dst")" == "$REPO"/* ]]; then
+  if [[ -L "$dst" && ( "$(readlink "$dst")" == "$REPO"/* || "$(readlink "$dst")" == "$PREZTO" ) ]]; then
     run rm "$dst"                              # our own old link: just replace
   elif [[ -e "$dst" || -L "$dst" ]]; then
     backup "$dst"
@@ -68,17 +70,21 @@ unlink_ours() {
 }
 
 echo "dotfiles: $REPO (profile: $PROFILE)"
-[[ -e "$REPO/zsh/prezto/init.zsh" ]] || {
-  echo "prezto submodule missing: run 'git -C $REPO submodule update --init --recursive'" >&2
+if [[ ! -e "$PREZTO/init.zsh" ]]; then
+  echo "prezto not found at $PREZTO" >&2
+  echo "  It's a member of project-machineprofile: run 'rwv update' in the weave," >&2
+  echo "  or set PREZTO_DIR to a prezto checkout." >&2
   exit 1
-}
+fi
+PREZTO="$(cd "$PREZTO" && pwd)"
+echo "prezto:   $PREZTO"
 
 # zsh
 link "$REPO/zsh/zshenv-home" "$HOME/.zshenv"
 for f in zshenv zprofile zshrc zpreztorc zlogin zlogout; do
   link "$REPO/zsh/$f" "$CONF/zsh/.$f"
 done
-link "$REPO/zsh/prezto" "$CONF/zsh/.zprezto"
+link "$PREZTO" "$CONF/zsh/.zprezto"
 
 # zsh ignores these once ZDOTDIR is set; move them aside so they don't confuse
 for f in .zprofile .zshrc .zlogin .zlogout; do
