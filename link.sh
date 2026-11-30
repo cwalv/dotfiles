@@ -16,6 +16,7 @@ CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
 STATE="$CONF/dotfiles/profile"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)-$$"
 BACKED_UP=0
+CHANGED=0
 DRY=0
 PROFILE=""
 
@@ -57,6 +58,7 @@ link() {
     backup "$dst"
   fi
   echo "  link:   $dst -> $src"
+  CHANGED=1
   run mkdir -p "$(dirname "$dst")"
   run ln -s "$src" "$dst"
 }
@@ -101,6 +103,17 @@ if [[ -f "$P/gitconfig" ]]; then link "$P/gitconfig" "$CONF/git/profile.gitconfi
 else unlink_ours "$CONF/git/profile.gitconfig"; fi
 if [[ -f "$P/zshrc" ]]; then link "$P/zshrc" "$CONF/zsh/profile.zsh"
 else unlink_ours "$CONF/zsh/profile.zsh"; fi
+
+# prezto reuses its completion dump for up to 20h, so after links change it
+# would keep serving completions from the old setup. Drop it (and any stale
+# lock) so the next shell rebuilds it.
+if [[ $CHANGED -eq 1 ]]; then
+  cache="${XDG_CACHE_HOME:-$HOME/.cache}/prezto"
+  if [[ -e "$cache/zcompdump" || -e "$cache/zcompdump.zwc" || -d "$cache/zcompdump.zwc.lock" ]]; then
+    echo "  clear:  $cache/zcompdump* (rebuilt by the next shell)"
+    run rm -rf "$cache/zcompdump" "$cache/zcompdump.zwc" "$cache/zcompdump.zwc.lock"
+  fi
+fi
 
 if [[ $DRY -eq 0 ]]; then
   mkdir -p "$(dirname "$STATE")"
