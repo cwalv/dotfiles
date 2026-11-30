@@ -15,5 +15,14 @@ for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbre
 done
 unset brew
 
+# Go: a hand-installed toolchain in ~/.local/go (Linux hosts) sets GOROOT;
+# Homebrew's Go needs no GOROOT. GOPATH follows XDG where that dir exists.
+if [[ -d "$HOME/.local/go" ]]; then
+  export GOROOT="$HOME/.local/go"
+  path=("$GOROOT/bin" $path)
+fi
+[[ -d "$XDG_DATA_HOME/go" ]] && export GOPATH="$XDG_DATA_HOME/go"
+path=("${GOPATH:-$HOME/go}/bin"(N) $path)
+
 # Your own tools (e.g. `uv tool install`) win over Homebrew's
 path=("$HOME/.local/bin" $path)

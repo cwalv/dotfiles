@@ -22,3 +22,12 @@ fi
 unset _nvm _nvm_found
 
 export PATH="$HOME/.local/bin:$PATH"
+
+# Rust (rustup)
+[[ -s "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+
+# Non-interactive shells (agents, tools): apply the current dir's direnv env.
+# Interactive shells use the direnv hook in .zshrc instead.
+if [[ ! -o interactive ]] && (( $+commands[direnv] )); then
+  eval "$(direnv export zsh 2>/dev/null)"
+fi

@@ -73,9 +73,14 @@ The old layout was a bare repo (`~/.dotfiles.git`, `dfgit` alias) with a fork
 of prezto. Don't `dfgit pull` on an old machine: the new layout would delete
 its config files. Instead, on each machine:
 
-1. **Rescue local edits.** `dfgit status` and
-   `git -C ~/.config/zsh/.zprezto status`. Fold anything worth keeping into
-   this repo first.
+1. **Rescue local edits, including commits that never left the machine.**
+   `dfgit status`, `dfgit log origin/main..`, and in `~/.config/zsh/.zprezto`:
+   `git status` and `git diff upstream-or-origin..HEAD -- runcoms/`. Each
+   machine's prezto fork may carry its own commits (chost's had cargo, Go,
+   direnv, bun and `unalias gc`). Compare its `runcoms/*` against stock prezto
+   and fold anything missing into `zsh/` (shared, guarded by existence checks)
+   or `local.zsh` (interactive-only, per machine). Push or archive the old
+   commits somewhere before step 5 if they exist nowhere else.
 2. **Note machine-specific git settings.** `dfgit diff` / `cat ~/.gitconfig`.
    Anything that isn't in `git/config` or the profile goes into
    `~/.config/git/local.gitconfig` (after step 3).

@@ -18,6 +18,15 @@ if [[ -n $ZSH_INIT_COMMAND ]]; then
   eval "$ZSH_INIT_COMMAND"
 fi
 
+# direnv: load/unload .envrc as you cd
+(( $+commands[direnv] )) && eval "$(direnv hook zsh)"
+
+# bun completions
+[[ -s "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"
+
+# gc = Gas City, not prezto's `git commit --verbose` alias (where gc is installed)
+(( $+commands[gc] )) && unalias gc 2>/dev/null
+
 # Warn against the old docker-compose (use 'docker compose')
 docker-compose() {
   echo "Use 'docker compose' (with space) instead" >&2
