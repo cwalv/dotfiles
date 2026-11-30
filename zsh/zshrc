@@ -1,5 +1,9 @@
 # Interactive shells.
 
+# Per-machine completions/functions (untracked), e.g. `rwv completions zsh > _rwv`.
+# Must be on fpath before prezto runs compinit.
+[[ -d "$ZDOTDIR/functions" ]] && fpath=("$ZDOTDIR/functions" $fpath)
+
 # prezto stock: load prezto (modules and theme are set in .zpreztorc)
 source "$ZDOTDIR/.zprezto/runcoms/zshrc"
 

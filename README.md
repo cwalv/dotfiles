@@ -61,7 +61,9 @@ by *role* rather than by OS. OS differences are handled inside the files
 To add a profile, create `profiles/<name>/` with a `gitconfig` and/or `zshrc`.
 
 **Untracked, per-machine extras:** `~/.config/git/local.gitconfig` and
-`~/.config/zsh/local.zsh` are loaded last if they exist. This repo is public,
+`~/.config/zsh/local.zsh` are loaded last if they exist.
+`~/.config/zsh/functions/` (if present) goes on `fpath` before prezto loads,
+for generated completions, e.g. `rwv completions zsh > ~/.config/zsh/functions/_rwv`. This repo is public,
 so work-internal details (work identity, proxy, certificate paths) go there on
 the work machine, not in `profiles/work/`.
 
