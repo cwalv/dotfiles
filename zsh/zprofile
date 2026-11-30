@@ -6,7 +6,9 @@ source "$ZDOTDIR/.zprezto/runcoms/zprofile"
 # Homebrew: Apple-silicon Mac, Intel Mac, or Linux
 for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
   if [[ -x $brew ]]; then
-    eval "$($brew shellenv)"
+    # Minimal PATH: shellenv prints nothing if PATH already starts with brew's
+    # dirs (prezto's stock zprofile puts them there). typeset -U path dedupes.
+    eval "$(PATH=/usr/bin:/bin $brew shellenv zsh)"
     export HOMEBREW_VERIFY_ATTESTATIONS=1   # check build provenance on install
     break
   fi
