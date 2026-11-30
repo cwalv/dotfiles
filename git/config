@@ -2,6 +2,9 @@
 # Name/email come from the profile (profiles/<name>/gitconfig).
 # The editor comes from $VISUAL/$EDITOR (set in zsh/zshrc).
 
+[init]
+  defaultBranch = main
+
 [diff]
   tool = vscode
 [difftool "vscode"]
