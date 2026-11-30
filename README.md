@@ -56,6 +56,7 @@ by *role* rather than by OS. OS differences are handled inside the files
 (e.g. Homebrew is set up only where it's installed).
 
 - `profiles/personal/gitconfig`: personal git identity.
+- `profiles/personal/zshrc`: personal shell aliases (e.g. `claude-yolo`).
 - `profiles/work/gitconfig`: work-specific settings that are fine to publish.
 
 To add a profile, create `profiles/<name>/` with a `gitconfig` and/or `zshrc`.

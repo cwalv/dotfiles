@@ -1,0 +1,4 @@
+# zsh additions for the personal profile (linked to ~/.config/zsh/profile.zsh).
+
+# Claude Code with every permission check off.
+alias claude-yolo='CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1 claude --permission-mode bypassPermissions'
