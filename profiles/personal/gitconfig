@@ -1,3 +1,5 @@
 [user]
   name = cwalv
   email = c@cwa.lv
+[beads]
+  role = maintainer   # bd: you own these repos (otherwise guessed from the remote URL)
